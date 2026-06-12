@@ -1,0 +1,157 @@
+{
+  "info": {
+    "name": "Agrotis Challenge API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "agrotis-challenge-2026"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Produtores",
+      "item": [
+        {
+          "name": "Listar Produtores",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/produtores",
+            "description": "Retorna todos os produtores com seus vínculos"
+          }
+        },
+        {
+          "name": "Buscar Produtor por ID",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/produtores/1",
+            "description": "Retorna um produtor específico pelo ID"
+          }
+        },
+        {
+          "name": "Criar Produtor",
+          "request": {
+            "method": "POST",
+            "url": "{{base_url}}/produtores",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Manoel da Silva Ribeiro\",\n  \"inscricaoFiscal\": \"111.222.333-44\",\n  \"endereco\": \"Rua das Flores, 10\",\n  \"dataInicial\": \"2026-06-11T12:00:00\",\n  \"dataFinal\": \"2026-12-15T18:00:00\",\n  \"observacoes\": \"Iniciando testes de integração\",\n  \"laboratorio\": { \"id\": 1 },\n  \"propriedades\": [\n    { \"id\": 5 },\n    { \"id\": 6 }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Atualizar Produtor",
+          "request": {
+            "method": "PUT",
+            "url": "{{base_url}}/produtores/1",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Manoel da Silva Ribeiro (Atualizado)\",\n  \"inscricaoFiscal\": \"111.222.333-44\",\n  \"endereco\": \"Av. Atualizada, 100\",\n  \"dataInicial\": \"2026-06-11T12:00:00\",\n  \"dataFinal\": \"2026-12-31T18:00:00\",\n  \"observacoes\": \"Atualizado com sucesso\",\n  \"laboratorio\": { \"id\": 1 },\n  \"propriedades\": [ { \"id\": 5 } ]\n}"
+            }
+          }
+        },
+        {
+          "name": "Excluir Produtor",
+          "request": {
+            "method": "DELETE",
+            "url": "{{base_url}}/produtores/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Propriedades",
+      "item": [
+        {
+          "name": "Listar Propriedades",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/propriedades",
+            "description": "Lista todas as propriedades (para popular dropdown)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Laboratórios",
+      "item": [
+        {
+          "name": "Listar Laboratórios",
+          "request": {
+            "method": "GET",
+            "url": "{{base_url}}/laboratorios",
+            "description": "Lista todos os laboratórios (para popular dropdown)"
+          }
+        },
+        {
+          "name": "Agrupamento — Básico (minProdutores=1)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/laboratorios/agrupamento?minProdutores=1",
+              "host": ["{{base_url}}"],
+              "path": ["laboratorios", "agrupamento"],
+              "query": [
+                { "key": "minProdutores", "value": "1" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agrupamento — Filtro Data Inicial",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/laboratorios/agrupamento?minProdutores=0&dataInicialStart=2026-01-01&dataInicialEnd=2026-03-31",
+              "host": ["{{base_url}}"],
+              "path": ["laboratorios", "agrupamento"],
+              "query": [
+                { "key": "minProdutores", "value": "0" },
+                { "key": "dataInicialStart", "value": "2026-01-01" },
+                { "key": "dataInicialEnd", "value": "2026-03-31" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agrupamento — Filtro Observações",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/laboratorios/agrupamento?minProdutores=0&observacoes=soja",
+              "host": ["{{base_url}}"],
+              "path": ["laboratorios", "agrupamento"],
+              "query": [
+                { "key": "minProdutores", "value": "0" },
+                { "key": "observacoes", "value": "soja" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Agrupamento — Todos os Filtros",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/laboratorios/agrupamento?minProdutores=1&dataInicialStart=2026-01-01&dataInicialEnd=2026-12-31&dataFinalStart=2026-06-01&dataFinalEnd=2026-12-31&observacoes=",
+              "host": ["{{base_url}}"],
+              "path": ["laboratorios", "agrupamento"],
+              "query": [
+                { "key": "minProdutores", "value": "1" },
+                { "key": "dataInicialStart", "value": "2026-01-01" },
+                { "key": "dataInicialEnd", "value": "2026-12-31" },
+                { "key": "dataFinalStart", "value": "2026-06-01" },
+                { "key": "dataFinalEnd", "value": "2026-12-31" }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
