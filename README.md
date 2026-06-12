@@ -39,10 +39,10 @@ mvn test
 | Param | Tipo | Obrigatório |
 |-------|------|-------------|
 | `minProdutores` | int | ✅ |
-| `dataInicialStart` | ISO datetime | ❌ |
-| `dataInicialEnd` | ISO datetime | ❌ |
-| `dataFinalStart` | ISO datetime | ❌ |
-| `dataFinalEnd` | ISO datetime | ❌ |
+| `dataInicialStart` | ISO date (yyyy-MM-dd) | ❌ |
+| `dataInicialEnd` | ISO date (yyyy-MM-dd) | ❌ |
+| `dataFinalStart` | ISO date (yyyy-MM-dd) | ❌ |
+| `dataFinalEnd` | ISO date (yyyy-MM-dd) | ❌ |
 | `observacoes` | string | ❌ |
 
 ---
